@@ -160,4 +160,18 @@ class MobileApiTest extends TestCase
 
         $this->actingAs($owner)->get(route('settings.api.index'))->assertOk()->assertDontSee('Phone: Pixel 9');
     }
+
+    public function test_the_older_mobile_sign_in_also_makes_a_phone_token(): void
+    {
+        [$owner, $workspace] = $this->clinicOwner();
+
+        $this->postJson(route('api.mobile.token'), ['email' => $owner->email, 'password' => 'password', 'workspace_id' => $workspace->id, 'device_name' => 'Galaxy A15'])
+            ->assertOk()->assertJsonPath('data.workspace.id', $workspace->id);
+
+        $apiToken = ApiToken::sole();
+        $this->assertTrue($apiToken->is_mobile);
+        $this->assertSame($workspace->id, $apiToken->workspace_id);
+        $this->assertSame(0, ApiToken::keys()->count());
+        $this->actingAs($owner)->get(route('settings.api.index'))->assertOk()->assertDontSee('Galaxy A15');
+    }
 }

@@ -76,7 +76,7 @@ class AuthController extends Controller
         $tokenName = $device.' — '.now()->format('d M Y');
 
         $newToken = $user->createToken($tokenName, ApiToken::ACCESS['write']['abilities']);
-        $newToken->accessToken->forceFill(['workspace_id' => $workspace->id])->save();
+        $newToken->accessToken->forceFill(['workspace_id' => $workspace->id, 'is_mobile' => true])->save();
 
         return response()->json([
             'data' => [
