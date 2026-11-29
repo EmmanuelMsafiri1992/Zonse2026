@@ -257,6 +257,7 @@ async function visit(url, { link = null, record = true, scroll = 0 } = {}) {
             loadFully(url);
             return;
         }
+        flashProgress();
         if (Date.now() - cached.at > REFRESH_AFTER) refresh(url, id);
         warmUp();
         return;
@@ -466,6 +467,9 @@ function render(html, url, { scroll = 0, record = true, replace = false, quiet =
     document.body.style.removeProperty('padding-right');
     document.body.replaceChildren(...[...doc.body.childNodes].map((node) => document.importNode(node, true)));
     document.body.append(...kept);
+    // The loading cover is only for a full page load; here the new page is already complete.
+    document.querySelectorAll('.z-preloader').forEach((el) => el.remove());
+    if (!quiet) document.querySelector('main.z-content')?.classList.add('is-entering');
     runScripts(document.body);
 
     if (isAppPage(html)) keep(url, withoutFlash(html));
@@ -549,6 +553,19 @@ function startProgress() {
         void bar.offsetWidth;
         bar.className = 'is-loading';
     }, 120);
+}
+
+/** A page shown straight from memory still gets a quick sweep of the bar, so the change is noticed. */
+function flashProgress() {
+    clearTimeout(progressTimer);
+    const bar = progressBar();
+    bar.className = '';
+    void bar.offsetWidth;
+    bar.className = 'is-flash';
+    progressTimer = setTimeout(() => {
+        bar.className = 'is-done';
+        progressTimer = setTimeout(() => { bar.className = ''; }, 350);
+    }, 280);
 }
 
 function stopProgress() {

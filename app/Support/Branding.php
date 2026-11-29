@@ -14,7 +14,7 @@ use Illuminate\Support\Str;
  */
 class Branding
 {
-    public const DEFAULT_COLOR = '#007C8A';
+    public const DEFAULT_COLOR = '#20AEE3';
 
     public const COLOR_PATTERN = '/^#[0-9a-fA-F]{6}$/';
 
@@ -89,8 +89,11 @@ class Branding
         return ":root{--bs-primary:{$color};--bs-primary-rgb:{$r},{$g},{$b};--bs-link-color:{$color};--bs-link-color-rgb:{$r},{$g},{$b};--bs-link-hover-color:{$dark}}"
             ."a,.btn-link,.text-primary{color:{$color}}"
             ."body .btn-primary{--bs-btn-bg:{$color};--bs-btn-border-color:{$color};--bs-btn-hover-bg:{$dark};--bs-btn-hover-border-color:{$dark};--bs-btn-active-bg:{$dark};--bs-btn-active-border-color:{$dark};--bs-btn-disabled-bg:{$color};--bs-btn-disabled-border-color:{$color};color:{$onColor}!important}"
-            .".z-brand-mark,.z-avatar:not(.z-avatar-soft),.z-pill-primary,.bg-primary{background-color:{$color}!important;color:{$onColor}}"
-            .".z-nav-link.active,.btn-soft-primary,.nav-pills .nav-link.active,.z-avatar-soft{background-color:{$soft}!important}"
+            .".z-brand-mark,.z-avatar:not(.z-avatar-soft),.z-ws-avatar,.z-pill-primary,.bg-primary,.nav-pills .nav-link.active{background-color:{$color}!important;color:{$onColor}}"
+            .".z-sidebar .z-nav-link.active,.btn-soft-primary,.z-avatar-soft{background-color:{$soft}!important}"
+            .".z-sidebar .z-nav-link.active,.z-sidebar .z-nav-link:hover,.z-sidebar .z-nav-link.active .zi,.z-sidebar .z-nav-link:hover .zi,.nav-tabs .nav-link.active,.nav-tabs .nav-link:hover{color:{$color}}"
+            .".z-sidebar > .z-nav > .z-nav-link.active,.nav-tabs .nav-link.active{border-color:{$color}}"
+            .'.z-sidebar .z-nav-group > .z-nav-link.active{background-color:transparent!important}'
             .".form-control:focus,.form-select:focus{border-color:{$color}}"
             .".form-check-input:checked{background-color:{$color};border-color:{$color}}";
     }

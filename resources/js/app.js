@@ -134,6 +134,15 @@ function pageReady(root) {
 pageReady(document);
 startInstantNavigation(pageReady);
 
+// ---- Clear the loading cover once the first page is ready ----
+const preloader = document.querySelector('.z-preloader');
+if (preloader) {
+    requestAnimationFrame(() => {
+        preloader.classList.add('is-done');
+        setTimeout(() => preloader.remove(), 300);
+    });
+}
+
 // ---- Keyboard: "/" focuses global search ----
 document.addEventListener('keydown', (e) => {
     if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {

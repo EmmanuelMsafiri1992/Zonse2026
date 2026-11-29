@@ -36,42 +36,48 @@ a { color: $z-primary; }
 .zi-xl { width: 2em; height: 2em; }
 
 // ---------- App shell ----------
-// Grey-blue frame (sidebar + topbar) around a white, rounded workspace panel.
+// White topbar across the top (the brand block on its left belongs to the sidebar), a white
+// sidebar with a hairline border, and a pale blue-grey page that holds white shadowed cards.
 .z-app { display: flex; min-height: 100vh; background: $z-shell-bg; }
 
 .z-sidebar {
   width: $z-sidebar-width; flex: 0 0 $z-sidebar-width;
-  background: $z-shell-bg; color: $z-text;
+  background: $z-surface; color: $z-nav-text; border-right: 1px solid $z-border;
   position: fixed; inset: 0 auto 0 0; z-index: 1040;
   display: flex; flex-direction: column;
   transition: width .2s ease, transform .2s ease;
   .z-brand {
-    height: $z-topbar-height; display: flex; align-items: center; gap: .6rem;
-    padding: 0 1.25rem;
-    color: $z-text; font-family: $z-font-heading; font-weight: 600; font-size: 1.125rem; letter-spacing: -.01em; text-decoration: none;
+    height: $z-topbar-height; flex-shrink: 0; display: flex; align-items: center; gap: .65rem;
+    padding: 0 1.25rem; border-bottom: 1px solid $z-border;
+    color: $z-heading; font-family: $z-font-heading; font-weight: 600; font-size: 1.125rem; letter-spacing: -.01em; text-decoration: none;
     .z-brand-mark {
-      width: 32px; height: 32px; border-radius: 8px; background: $z-primary; color: #fff;
+      width: 34px; height: 34px; border-radius: $z-radius; background: $z-primary; color: #fff;
       display: grid; place-items: center; font-weight: 600; flex-shrink: 0;
     }
   }
-  .z-nav { flex: 1; overflow-y: auto; padding: .5rem .75rem 1rem; scrollbar-width: thin; scrollbar-color: $z-border-strong transparent; }
+  .z-nav { flex: 1; overflow-y: auto; padding: .35rem 0 1rem; scrollbar-width: thin; scrollbar-color: $z-border-strong transparent; }
   .z-nav-title {
-    font-size: $z-font-size-xs; color: $z-text-muted; padding: 1.1rem .6rem .35rem; font-weight: 400;
+    font-size: $z-font-size-xs; color: $z-text-muted; padding: 1.5rem 1.15rem .55rem; font-weight: 500;
   }
   .z-nav-link {
-    display: flex; align-items: center; gap: .6rem; padding: .4rem .6rem; margin-bottom: 1px; min-height: 38px;
-    border-radius: $z-radius-sm; color: $z-text; font-size: $z-font-size; font-weight: 400; text-decoration: none;
-    transition: background .1s;
-    .zi { width: 1.15rem; height: 1.15rem; color: $z-text-muted; }
+    display: flex; align-items: center; gap: .85rem; padding: .6rem 1rem .55rem 1.15rem; margin: 2px 0; min-height: 42px;
+    border-left: 3px solid transparent; color: $z-nav-text; font-size: $z-font-size; font-weight: 400; text-decoration: none;
+    transition: color .12s, background .12s;
+    .zi { width: 1.3rem; height: 1.3rem; color: $z-nav-text; stroke-width: 1.6; transition: color .12s; }
     .z-nav-badge { margin-left: auto; font-size: $z-font-size-xs; color: $z-text-muted; background: transparent; padding: 0 .25rem; }
-    &:hover { background: $z-hover; color: $z-text; }
-    &.active { background: $z-primary-soft; color: $z-text; .zi { color: $z-text; } }
+    &:hover { color: $z-primary; .zi { color: $z-primary; } }
+    &.active { color: $z-primary; font-weight: 500; border-left-color: $z-primary; background: $z-primary-soft; .zi { color: $z-primary; } }
   }
-  .z-nav-group { > .z-nav-link .z-caret { margin-left: auto; transition: transform .15s; }
-    &.open > .z-nav-link .z-caret { transform: rotate(90deg); } }
-  .z-nav-sub { padding-left: 1.75rem; display: none; .z-nav-link { min-height: 34px; padding: .3rem .6rem; font-size: $z-font-size-sm; color: $z-text; } }
+  .z-nav-group { > .z-nav-link .z-caret { margin-left: auto; width: .85rem; height: .85rem; transition: transform .2s ease-out; }
+    &.open > .z-nav-link .z-caret { transform: rotate(90deg); }
+    // The parent of an open page is coloured, but only the page itself gets the bar
+    > .z-nav-link.active { background: transparent; border-left-color: transparent; } }
+  .z-nav-sub { padding-left: 2.6rem; display: none;
+    .z-nav-link { min-height: 34px; padding: .4rem 1rem .4rem .9rem; margin: 0; border-left: 0; font-size: $z-font-size-sm; gap: .6rem;
+      .zi { width: 1rem; height: 1rem; }
+      &.active { background: transparent; font-weight: 500; } } }
   .z-nav-group.open .z-nav-sub { display: block; }
-  .z-sidebar-foot { padding: .9rem 1.25rem; font-size: $z-font-size-xs; color: $z-text-muted; }
+  .z-sidebar-foot { padding: .9rem 1.25rem; font-size: $z-font-size-xs; color: $z-text-muted; border-top: 1px solid $z-border; }
 }
 
 .z-main { flex: 1; margin-left: $z-sidebar-width; min-width: 0; display: flex; flex-direction: column; transition: margin .2s ease; }
@@ -84,34 +90,37 @@ a { color: $z-primary; }
 }
 
 .z-topbar {
-  height: $z-topbar-height; background: $z-shell-bg;
-  position: sticky; top: 0; z-index: 1030; display: flex; align-items: center; gap: .5rem; padding: 0 1rem 0 .5rem;
+  height: $z-topbar-height; background: $z-surface; border-bottom: 1px solid $z-border;
+  position: sticky; top: 0; z-index: 1030; display: flex; align-items: center; gap: .35rem; padding: 0 1.25rem 0 .75rem;
   .z-search {
-    flex: 1; max-width: 480px; position: relative;
-    .zi { position: absolute; left: .75rem; top: 50%; transform: translateY(-50%); color: $z-text-muted; }
-    input { padding-left: 2.25rem; height: 36px; background: $z-surface; border-color: transparent; &:hover { border-color: $z-border-strong; } &:focus { border-color: $z-primary; } }
-    kbd { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); background: $z-body-bg; border: 1px solid $z-border; color: $z-text-muted; font-size: .75rem; padding: 0 .4rem; border-radius: $z-radius-sm; }
+    flex: 1; max-width: 420px; position: relative; margin-left: .25rem;
+    .zi { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); color: $z-text-muted; }
+    input { padding-left: 2.4rem; height: 38px; background: $z-body-bg; border-color: $z-border; font-size: $z-font-size-sm;
+      &:hover { border-color: $z-border-strong; } &:focus { border-color: $z-primary; background: $z-surface; } }
+    kbd { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); background: $z-surface; border: 1px solid $z-border; color: $z-text-muted; font-size: .6875rem; padding: 0 .4rem; border-radius: $z-radius-sm; }
   }
   .z-icon-btn {
-    width: 36px; height: 36px; border-radius: $z-radius-sm; display: grid; place-items: center; color: $z-text; background: transparent; border: 0; position: relative;
-    .zi-lg { width: 1.25rem; height: 1.25rem; }
-    &:hover { background: $z-hover; color: $z-text; }
-    .z-dot { position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: $z-danger; border: 2px solid $z-shell-bg; }
-    .z-badge-dot { position: absolute; top: 1px; left: 19px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; background: $z-danger; color: #fff; font-size: .625rem; font-weight: 600; line-height: 16px; text-align: center; border: 2px solid $z-shell-bg; box-sizing: content-box; }
+    width: 42px; height: 42px; border-radius: $z-radius; display: grid; place-items: center; color: $z-nav-text; background: transparent; border: 0; position: relative;
+    transition: color .12s, background .12s;
+    .zi-lg { width: 1.35rem; height: 1.35rem; stroke-width: 1.6; }
+    &:hover, &[aria-expanded="true"] { background: rgba(0, 0, 0, .04); color: $z-primary; }
+    .z-dot { position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: $z-danger; border: 2px solid $z-surface; }
+    .z-badge-dot { position: absolute; top: 3px; left: 22px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; background: $z-danger; color: #fff; font-size: .625rem; font-weight: 600; line-height: 16px; text-align: center; border: 2px solid $z-surface; box-sizing: content-box; }
   }
   .z-alerts {
     width: 360px; max-width: calc(100vw - 2rem);
-    .z-alert { display: flex; gap: .65rem; align-items: flex-start; padding: .6rem 1rem; white-space: normal; border-bottom: 1px solid $z-border; }
-    .z-alert.is-unread { background: rgba($z-primary-soft, .35); }
+    .z-alert { display: flex; gap: .65rem; align-items: flex-start; padding: .7rem 1rem; white-space: normal; border-bottom: 1px solid $z-border; border-radius: 0; }
+    .z-alert.is-unread { background: rgba($z-primary-soft, .6); }
   }
   .z-workspace-switch {
-    display: flex; align-items: center; gap: .5rem; padding: .25rem .6rem .25rem .3rem; border-radius: $z-radius-sm; border: 0; background: transparent; cursor: pointer; color: $z-text; text-decoration: none;
-    .z-ws-avatar { width: 28px; height: 28px; border-radius: $z-radius-sm; background: $z-navy-2; color: #fff; font-weight: 500; display: grid; place-items: center; font-size: .8125rem; }
-    &:hover { background: $z-hover; }
+    display: flex; align-items: center; gap: .55rem; padding: .3rem .65rem .3rem .35rem; border-radius: $z-radius; border: 1px solid $z-border; background: $z-surface; cursor: pointer; color: $z-heading; text-decoration: none;
+    .z-ws-avatar { width: 28px; height: 28px; border-radius: $z-radius-sm; background: $z-primary; color: #fff; font-weight: 600; display: grid; place-items: center; font-size: .75rem; }
+    &:hover { border-color: $z-border-strong; background: $z-body-bg; }
   }
   .z-user {
-    display: flex; align-items: center; gap: .5rem; cursor: pointer; padding: .25rem .4rem; border-radius: $z-radius-sm;
-    &:hover { background: $z-hover; }
+    display: flex; align-items: center; gap: .6rem; cursor: pointer; padding: .25rem 0 .25rem 1rem; margin-left: .35rem; border-left: 1px solid $z-border; height: 42px;
+    color: $z-heading;
+    &:hover .z-avatar { box-shadow: 0 0 0 3px $z-primary-soft; }
   }
 }
 .z-avatar {
@@ -123,15 +132,28 @@ a { color: $z-primary; }
   &.z-avatar-warning { background: $z-warning; color: #fff; }
 }
 
-// White workspace panel with a rounded top-left corner
-.z-content { background: $z-surface; padding: 1.75rem 2.25rem 2.5rem; width: 100%; flex: 1; border-top-left-radius: $z-radius-lg; }
-.z-footer { background: $z-surface; padding: 1rem 2.25rem; font-size: $z-font-size-xs; color: $z-text-muted; border-top: 1px solid $z-border; display: flex; justify-content: space-between; }
+// The page itself: pale blue-grey, the cards on it carry the white
+.z-content { background: $z-shell-bg; padding: 1.5625rem 1.5625rem 2.5rem; width: 100%; flex: 1; position: relative; }
+// Each instant page change eases the new page in (resources/js/navigate.js adds the class)
+.z-content.is-entering > * { animation: z-page-in .2s ease-out; }
+@keyframes z-page-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.z-footer { background: $z-surface; padding: 1rem 1.5625rem; font-size: $z-font-size-xs; color: $z-text-muted; border-top: 1px solid $z-border; display: flex; justify-content: space-between; }
+
+// Shown over the page on a full load and faded out as soon as it is ready (resources/js/app.js).
+// If scripts never run it still clears itself.
+.z-preloader { position: fixed; inset: $z-topbar-height 0 0 $z-sidebar-width; z-index: 1020; background: $z-shell-bg; display: grid; place-items: center;
+  transition: opacity .25s ease; animation: z-preloader-out .25s ease 2.5s forwards;
+  &.is-done { opacity: 0; pointer-events: none; }
+  span { width: 38px; height: 38px; border-radius: 50%; border: 3px solid rgba($z-primary, .2); border-top-color: $z-primary; animation: z-spin .7s linear infinite; } }
+@keyframes z-spin { to { transform: rotate(360deg); } }
+@keyframes z-preloader-out { to { opacity: 0; visibility: hidden; } }
+body.z-sidebar-collapsed .z-preloader { left: $z-sidebar-width-collapsed; }
 
 // Collapsed & mobile
 body.z-sidebar-collapsed {
   .z-sidebar { width: $z-sidebar-width-collapsed;
     .z-brand span, .z-nav-title, .z-nav-link span, .z-nav-badge, .z-caret, .z-sidebar-foot, .z-nav-sub { display: none; }
-    .z-nav-link { justify-content: center; padding: .5rem; }
+    .z-nav-link { justify-content: center; padding: .65rem .5rem; }
     .z-brand { justify-content: center; padding: 0; }
   }
   .z-main { margin-left: $z-sidebar-width-collapsed; }
@@ -142,38 +164,44 @@ body.z-sidebar-collapsed {
   body.z-sidebar-open .z-sidebar { transform: none; width: $z-sidebar-width; box-shadow: $z-shadow-lg; }
   .z-backdrop { position: fixed; inset: 0; background: rgba(#000, .5); z-index: 1035; display: none; }
   body.z-sidebar-open .z-backdrop { display: block; }
-  .z-content { padding: 1rem; border-radius: 0; }
+  .z-content { padding: 1rem; }
   .z-footer { padding: 1rem; }
+  .z-topbar { padding: 0 .75rem 0 .5rem; }
+  .z-preloader { left: 0 !important; }
 }
 
 // ---------- Page header ----------
 .z-page-header {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.75rem;
-  h1 { font-size: 1.625rem; font-weight: 500; margin: 0; line-height: 1.3; }
-  .z-page-sub { color: $z-text-muted; margin-top: .2rem; font-size: $z-font-size; }
-  .breadcrumb { margin: 0 0 .25rem; font-size: $z-font-size-xs; .breadcrumb-item + .breadcrumb-item::before { color: $z-text-light; } a { color: $z-text-muted; &:hover { color: $z-primary; } } }
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;
+  h1 { font-size: 1.3125rem; font-weight: 400; margin: 0; line-height: 1.45; color: $z-heading; }
+  .z-page-sub { color: $z-text-muted; margin-top: .1rem; font-size: $z-font-size-sm; }
+  .breadcrumb { margin: 0 0 .15rem; font-size: $z-font-size-xs; .breadcrumb-item + .breadcrumb-item::before { color: $z-text-light; } .breadcrumb-item.active { color: $z-text-muted; } a { color: $z-primary; &:hover { color: $z-primary-dark; text-decoration: none; } } }
 }
 
 // ---------- Cards ----------
-.card { .card-header { padding: 1rem 1.5rem; border-bottom: 1px solid $z-border; display: flex; align-items: center; justify-content: space-between; gap: .75rem;
-    .card-title { margin: 0; font-family: $z-font-heading; font-size: 1.0625rem; font-weight: 500; } }
-  .card-footer { background: transparent; border-top: 1px solid $z-border; padding: .85rem 1.5rem; }
+.card { margin-bottom: 0; color: $z-text;
+  .card-header { padding: 1rem 1.5625rem; border-bottom: 1px solid $z-border; display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+    .card-title { margin: 0; font-family: $z-font-heading; font-size: 1rem; font-weight: 500; color: $z-heading; } }
+  .card-footer { background: transparent; border-top: 1px solid $z-border; padding: .85rem 1.5625rem; }
+  .card-subtitle { color: $z-text-muted; font-weight: 400; }
 }
 // A card inside a card is a plain section, not another box
-.card .card:not(.z-plan-card) { border: 0; border-top: 1px solid $z-border; border-radius: 0; .card-header { padding-left: 0; padding-right: 0; } .card-body { padding-left: 0; padding-right: 0; } }
+.card .card:not(.z-plan-card) { border: 0; box-shadow: none; border-top: 1px solid $z-border; border-radius: 0; .card-header { padding-left: 0; padding-right: 0; } .card-body { padding-left: 0; padding-right: 0; } }
 .card-flat { box-shadow: none; border: 1px solid $z-border; }
+// Cards sitting in a modal or another white panel keep a border instead of floating
+.modal .card { box-shadow: none; border: 1px solid $z-border; }
 
-// Stat tile: flat card, solid icon square, Poppins number
+// Stat tile: white card, icon in a round tint of its colour, large light number
 .z-stat {
-  display: flex; align-items: center; gap: 1rem; padding: 1.15rem 1.25rem; border: 1px solid $z-border; border-radius: $z-radius; background: $z-surface; height: 100%; color: $z-text;
-  transition: box-shadow .15s, border-color .15s;
-  .z-stat-icon { width: 44px; height: 44px; border-radius: $z-radius; display: grid; place-items: center; color: #fff; flex-shrink: 0; .zi { width: 1.4rem; height: 1.4rem; } }
+  display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.35rem; border: 0; border-radius: $z-radius; background: $z-surface; box-shadow: $z-shadow; height: 100%; color: $z-text;
+  transition: box-shadow .15s;
+  .z-stat-icon { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex-shrink: 0; .zi { width: 1.4rem; height: 1.4rem; } }
   .z-stat-body { flex: 1; min-width: 0; }
   .z-stat-label { font-size: $z-font-size-sm; color: $z-text-muted; font-weight: 400; }
-  .z-stat-value { font-family: $z-font-heading; font-size: 1.5rem; font-weight: 500; color: $z-text; line-height: 1.3; margin-top: .1rem; }
-  .z-stat-delta { font-size: $z-font-size-xs; margin-top: .15rem; &.up { color: color.adjust($z-success, $lightness: -8%); } &.down { color: $z-danger; } }
+  .z-stat-value { font-family: $z-font-heading; font-size: 1.5rem; font-weight: 400; color: $z-heading; line-height: 1.3; margin-top: .1rem; }
+  .z-stat-delta { font-size: $z-font-size-xs; margin-top: .15rem; &.up { color: color.adjust($z-success, $lightness: -12%); } &.down { color: $z-danger; } }
 }
-a.z-stat:hover { border-color: $z-border-strong; box-shadow: 0 4px 12px rgba(0, 0, 0, .08); color: $z-text; }
+a.z-stat:hover { box-shadow: 0 4px 14px rgba(0, 0, 0, .12); color: $z-text; }
 $z-color-map: (primary: $z-primary, success: $z-success, info: $z-info, warning: $z-warning, danger: $z-danger, purple: $z-purple, navy: $z-navy);
 @each $name, $col in $z-color-map {
   .z-stat-#{$name} .z-stat-icon { background: $col; }
@@ -183,30 +211,31 @@ $z-color-map: (primary: $z-primary, success: $z-success, info: $z-info, warning:
 }
 
 // Status labels: a light tint of the status colour with dark text in the same hue
+// Status labels: square-cornered CRM labels, a light tint with the status colour as text
 .z-pill {
-  display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .6rem; border-radius: $z-radius-sm;
-  font-size: $z-font-size-xs; font-weight: 500; text-transform: capitalize; white-space: nowrap; line-height: 1.3;
-  background: $z-body-bg; color: $z-text-muted; border: 1px solid $z-border;
+  display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .65rem; border-radius: $z-radius-sm;
+  font-size: .6875rem; font-weight: 600; text-transform: capitalize; white-space: nowrap; line-height: 1.3; letter-spacing: .01em;
+  background: #EEF1F3; color: $z-text-muted; border: 1px solid transparent;
 }
-@mixin z-pill-tone($col) { background: rgba($col, .12); color: color.adjust($col, $lightness: -22%); border-color: rgba($col, .3); }
+@mixin z-pill-tone($col) { background: rgba($col, .14); color: color.adjust($col, $lightness: -20%); border-color: transparent; }
 .z-pill-success, .z-pill-paid, .z-pill-active, .z-pill-done, .z-pill-completed, .z-pill-confirmed, .z-pill-converted, .z-pill-resolved { @include z-pill-tone($z-success); }
 .z-pill-danger, .z-pill-overdue, .z-pill-cancelled, .z-pill-rejected, .z-pill-expired, .z-pill-no_show, .z-pill-urgent { @include z-pill-tone($z-danger); }
-.z-pill-warning, .z-pill-due, .z-pill-pending, .z-pill-trial, .z-pill-high, .z-pill-waiting, .z-pill-partial { @include z-pill-tone($z-warning); color: #8A5A0B; }
+.z-pill-warning, .z-pill-due, .z-pill-pending, .z-pill-trial, .z-pill-high, .z-pill-waiting, .z-pill-partial { @include z-pill-tone($z-warning); color: #B85A14; }
 .z-pill-info, .z-pill-sent, .z-pill-in_progress, .z-pill-scheduled { @include z-pill-tone($z-info); }
 .z-pill-primary, .z-pill-open, .z-pill-new, .z-pill-todo, .z-pill-normal { @include z-pill-tone($z-primary); }
 .z-pill-purple, .z-pill-approved, .z-pill-accepted { @include z-pill-tone($z-purple); }
-.z-pill-muted, .z-pill-draft, .z-pill-inactive, .z-pill-archived, .z-pill-low, .z-pill-closed { background: $z-body-bg; color: $z-text-muted; border-color: $z-border; }
+.z-pill-muted, .z-pill-draft, .z-pill-inactive, .z-pill-archived, .z-pill-low, .z-pill-closed { background: #EEF1F3; color: $z-text-muted; border-color: transparent; }
 
 // ---------- Kanban board (Tasks) ----------
 .z-board { display: grid; grid-template-columns: repeat(3, minmax(240px, 1fr)); gap: 1rem; align-items: start; overflow-x: auto; }
-.z-board-col { background: $z-body-bg; border: 0; border-radius: $z-radius; min-height: 240px; display: flex; flex-direction: column; }
+.z-board-col { background: #E6EEF1; border: 0; border-radius: $z-radius; min-height: 240px; display: flex; flex-direction: column; }
 .z-board-head { display: flex; align-items: center; gap: .5rem; padding: .75rem .9rem; font-family: $z-font-heading; font-weight: 500; font-size: .9375rem; }
 .z-board-cards { padding: 0 .6rem .6rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; min-height: 120px; border-radius: 0 0 $z-radius $z-radius; transition: background .15s;
   &.is-over { background: $z-primary-soft; }
   .z-board-empty { text-align: center; padding: 1rem 0; display: none; }
   &:not(:has(.z-board-card)) .z-board-empty { display: block; }
 }
-.z-board-card { display: block; background: $z-surface; border: 1px solid $z-border; border-radius: $z-radius; padding: .7rem .8rem; color: inherit; text-decoration: none; transition: box-shadow .15s, transform .15s;
+.z-board-card { display: block; background: $z-surface; border: 0; box-shadow: $z-shadow; border-radius: $z-radius; padding: .7rem .8rem; color: inherit; text-decoration: none; transition: box-shadow .15s, transform .15s;
   &:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, .1); color: inherit; }
   &[draggable="true"] { cursor: grab; }
   &.is-dragging { opacity: .5; transform: rotate(1.5deg); }
@@ -223,11 +252,12 @@ $z-color-map: (primary: $z-primary, success: $z-success, info: $z-info, warning:
 // ---------- Tables (board-style grid) ----------
 .z-table {
   margin: 0;
-  thead th { font-size: $z-font-size-sm; color: $z-text-muted; font-weight: 400; border-bottom: 1px solid $z-border; background: $z-surface; white-space: nowrap; }
+  thead th { font-size: $z-font-size-sm; color: $z-heading; font-weight: 500; border-bottom: 1px solid $z-border; background: $z-surface; white-space: nowrap; }
   tbody td { vertical-align: middle; }
-  tbody tr:hover > * { background: $z-body-bg; }
+  tbody td { color: $z-text; }
+  tbody tr:hover > * { background: $z-hover; }
   tbody tr:last-child td { border-bottom: 0; }
-  .z-row-title { font-weight: 500; color: $z-text; }
+  .z-row-title { font-weight: 500; color: $z-heading; }
   .z-row-sub { font-size: $z-font-size-xs; color: $z-text-muted; }
   .z-row-actions { opacity: 0; transition: opacity .15s; white-space: nowrap; }
   tbody tr:hover .z-row-actions { opacity: 1; }
@@ -238,33 +268,36 @@ $z-color-map: (primary: $z-primary, success: $z-success, info: $z-info, warning:
   h5 { color: $z-text; font-size: 1.125rem; margin-bottom: .35rem; } }
 
 // ---------- Forms ----------
-.form-control, .form-select { background-color: $z-surface; &:hover:not(:focus):not(:disabled) { border-color: $z-text; } &::placeholder { color: $z-text-light; } }
+.form-control, .form-select { background-color: $z-surface; &:hover:not(:focus):not(:disabled) { border-color: #C8CED3; } &::placeholder { color: $z-text-light; } }
 .form-control:disabled, .form-select:disabled { background-color: $z-body-bg; }
 .form-text { color: $z-text-muted; }
 .form-check-input { border-color: $z-border-strong; }
 .z-form-section { padding-bottom: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid $z-border; &:last-child { border: 0; margin: 0; padding: 0; }
-  .z-form-section-title { font-family: $z-font-heading; font-weight: 500; font-size: 1rem; color: $z-text; margin-bottom: .25rem; }
+  .z-form-section-title { font-family: $z-font-heading; font-weight: 500; font-size: 1rem; color: $z-heading; margin-bottom: .25rem; }
   .z-form-section-sub { font-size: .875rem; color: $z-text-muted; margin-bottom: 1rem; } }
 .required::after { content: " *"; color: $z-danger; }
 .input-group-text { background: $z-body-bg; color: $z-text-muted; border-color: $z-border-strong; }
 
 // ---------- Buttons ----------
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; box-shadow: none !important; transition: background-color .1s, border-color .1s, color .1s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; box-shadow: none !important; transition: background-color .2s ease-in, border-color .2s ease-in, color .2s ease-in; }
 .btn-primary, .btn-success, .btn-info, .btn-warning, .btn-danger { color: #fff !important; }
 .btn-primary { --bs-btn-hover-bg: #{$z-primary-dark}; --bs-btn-hover-border-color: #{$z-primary-dark}; --bs-btn-active-bg: #{$z-primary-dark}; --bs-btn-active-border-color: #{$z-primary-dark}; }
-.btn-soft-primary { background: $z-primary-soft; color: $z-text; border: 0; &:hover { background: color.adjust($z-primary-soft, $lightness: -5%); color: $z-text; } }
+@each $name, $col in (success: $z-success, info: $z-info, warning: $z-warning, danger: $z-danger) {
+  .btn-#{$name} { --bs-btn-hover-bg: #{color.adjust($col, $lightness: -7%)}; --bs-btn-hover-border-color: #{color.adjust($col, $lightness: -7%)}; --bs-btn-active-bg: #{color.adjust($col, $lightness: -10%)}; --bs-btn-active-border-color: #{color.adjust($col, $lightness: -10%)}; }
+}
+.btn-soft-primary { background: $z-primary-soft; color: $z-primary-dark; border: 0; &:hover { background: color.adjust($z-primary-soft, $lightness: -5%); color: $z-primary-dark; } }
 .btn-soft-danger { background: $z-danger-soft; color: color.adjust($z-danger, $lightness: -10%); border: 0; &:hover { background: color.adjust($z-danger-soft, $lightness: -4%); color: color.adjust($z-danger, $lightness: -10%); } }
-.btn-soft-secondary { background: transparent; color: $z-text; border: 0; &:hover { background: $z-hover; color: $z-text; } }
+.btn-soft-secondary { background: transparent; color: $z-nav-text; border: 0; &:hover { background: rgba(0, 0, 0, .05); color: $z-heading; } }
 .btn-icon { width: 32px; height: 32px; padding: 0; border-radius: $z-radius-sm; }
 .btn-sm.btn-icon { width: 28px; height: 28px; }
-.btn-white, .btn-outline-secondary { background: $z-surface; border: 1px solid $z-border-strong; color: $z-text; &:hover, &:focus-visible { background: $z-hover; border-color: $z-border-strong; color: $z-text; } }
+.btn-white, .btn-outline-secondary { background: $z-surface; border: 1px solid #D1D4D5; color: $z-nav-text; &:hover, &:focus-visible { background: $z-body-bg; border-color: #C3C7C9; color: $z-heading; } }
 .btn-link { color: $z-primary; }
 
 // ---------- Tabs & badges ----------
 .nav-tabs { .nav-link { border: 0; border-bottom: 2px solid transparent; padding: .5rem .25rem; margin-right: 1.25rem; color: $z-text-muted;
-    &:hover { color: $z-text; border-bottom-color: $z-border-strong; }
-    &.active { color: $z-text; border-bottom-color: $z-primary; background: transparent; } } }
-.nav-pills .nav-link { border-radius: $z-radius-sm; color: $z-text; &:hover { background: $z-hover; } &.active { background: $z-primary-soft; color: $z-text; } }
+    &:hover { color: $z-primary; border-bottom-color: transparent; }
+    &.active { color: $z-primary; border-bottom-color: $z-primary; background: transparent; font-weight: 500; } } }
+.nav-pills .nav-link { border-radius: $z-radius-sm; color: $z-nav-text; &:hover { color: $z-primary; } &.active { background: $z-primary; color: #fff; } }
 .badge { font-weight: 400; }
 .alert { border-radius: $z-radius; }
 
@@ -277,16 +310,16 @@ $z-color-map: (primary: $z-primary, success: $z-success, info: $z-info, warning:
 .z-chip { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .65rem; border-radius: $z-radius-pill; background: $z-shell-bg; font-size: .8125rem; color: $z-text; border: 0; }
 .z-divider { height: 1px; background: $z-border; margin: 1.25rem 0; }
 .z-module-card {
-  border: 1px solid $z-border; border-radius: $z-radius; padding: 1rem; height: 100%; background: $z-surface; display: flex; gap: .85rem; cursor: pointer; transition: border-color .15s, box-shadow .15s; position: relative;
+  border: 1px solid transparent; border-radius: $z-radius; padding: 1rem; height: 100%; background: $z-surface; box-shadow: $z-shadow; display: flex; gap: .85rem; cursor: pointer; transition: border-color .15s, box-shadow .15s; position: relative;
   .z-module-icon { width: 40px; height: 40px; border-radius: $z-radius; display: grid; place-items: center; background: $z-primary-soft; color: $z-primary-dark; flex-shrink: 0; .zi { width: 1.3rem; height: 1.3rem; } }
-  .z-module-title { font-weight: 500; color: $z-text; }
+  .z-module-title { font-weight: 500; color: $z-heading; }
   .z-module-desc { font-size: .8125rem; color: $z-text-muted; }
   .z-module-check { position: absolute; top: .75rem; right: .75rem; width: 20px; height: 20px; border-radius: $z-radius-sm; border: 1px solid $z-border-strong; display: grid; place-items: center; color: #fff; .zi { width: .8rem; height: .8rem; } }
   &:hover { border-color: $z-border-strong; box-shadow: 0 4px 12px rgba(0, 0, 0, .08); }
   &.selected { border-color: $z-primary; background: color.adjust($z-primary-soft, $lightness: 7%); .z-module-check { background: $z-primary; border-color: $z-primary; } }
 }
 .z-profession-card {
-  border: 1px solid $z-border; border-radius: $z-radius; padding: 1rem .75rem; text-align: center; background: $z-surface; cursor: pointer; height: 100%; transition: all .15s;
+  border: 1px solid transparent; border-radius: $z-radius; padding: 1rem .75rem; text-align: center; background: $z-surface; box-shadow: $z-shadow; cursor: pointer; height: 100%; transition: all .15s;
   .zi { width: 1.75rem; height: 1.75rem; color: $z-primary; stroke-width: 1.5; margin-bottom: .5rem; }
   .z-prof-title { font-weight: 500; font-size: .875rem; color: $z-text; }
   &:hover { border-color: $z-border-strong; box-shadow: 0 4px 12px rgba(0, 0, 0, .08); }
@@ -299,7 +332,7 @@ $z-color-map: (primary: $z-primary, success: $z-success, info: $z-info, warning:
     &.done { color: $z-text; .z-step-num { background: $z-success; color: #fff; } } }
   .z-step-line { flex: 1; min-width: 20px; height: 1px; background: $z-border; } }
 .z-plan-card {
-  border: 1px solid $z-border; border-radius: $z-radius; padding: 1.75rem 1.5rem; background: $z-surface; height: 100%; position: relative; transition: border-color .15s, background .15s; cursor: pointer; display: flex; flex-direction: column;
+  border: 1px solid transparent; border-radius: $z-radius; padding: 1.75rem 1.5rem; background: $z-surface; box-shadow: $z-shadow; height: 100%; position: relative; transition: border-color .15s, background .15s; cursor: pointer; display: flex; flex-direction: column;
   .z-plan-price { font-family: $z-font-heading; font-size: 2.25rem; font-weight: 500; color: $z-text; line-height: 1.1; small { font-size: $z-font-size-sm; color: $z-text-muted; font-weight: 400; } }
   .z-plan-trial { font-size: $z-font-size-xs; color: $z-text-muted; margin-bottom: 1rem; }
   ul { padding-left: 0; list-style: none; margin-bottom: 0; li { padding: .4rem 0; display: flex; gap: .5rem; font-size: $z-font-size-sm; .zi { color: $z-primary; margin-top: .2rem; } } }
@@ -326,11 +359,15 @@ $z-color-map: (primary: $z-primary, success: $z-success, info: $z-info, warning:
 @include media-breakpoint-down(lg) { .z-auth { grid-template-columns: 1fr; .z-auth-side { display: none; } } }
 
 // ---------- Dropdowns / modals / toasts ----------
-.dropdown-menu { padding: .5rem; font-size: .875rem; &.shadow-z { box-shadow: $z-shadow-lg; }
-  .dropdown-item { border-radius: $z-radius-sm; display: flex; align-items: center; gap: .6rem; font-size: .875rem; color: $z-text; .zi { color: $z-text-muted; }
-    &.active, &:active { background: $z-primary-soft; color: $z-text; } }
+.dropdown-menu { padding: .4rem; font-size: .875rem; &.show { animation: z-drop-in .12s ease-out; } &.shadow-z { box-shadow: $z-shadow-lg; }
+  .dropdown-item { border-radius: $z-radius-sm; display: flex; align-items: center; gap: .65rem; font-size: .875rem; color: $z-nav-text; padding: .5rem .9rem; .zi { color: $z-text-muted; }
+    &:hover, &:focus { background: $z-hover; color: $z-primary; .zi { color: $z-primary; } }
+    &.active, &:active { background: $z-primary-soft; color: $z-primary-dark; } }
   .dropdown-header { font-size: .8125rem; color: $z-text-muted; padding: .35rem .75rem; } }
-.modal-title { font-family: $z-font-heading; font-weight: 500; font-size: 1.25rem; }
+@keyframes z-drop-in { from { opacity: 0; margin-top: -4px; } to { opacity: 1; margin-top: 0; } }
+.modal-title { font-family: $z-font-heading; font-weight: 500; font-size: 1.125rem; color: $z-heading; }
+.modal-header { border-bottom: 1px solid $z-border; }
+.modal-footer { border-top: 1px solid $z-border; }
 .modal-header, .modal-body, .modal-footer { padding-left: 1.5rem; padding-right: 1.5rem; }
 .z-toasts { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 1080; display: flex; flex-direction: column; gap: .5rem; align-items: center; }
 .z-toast { background: $z-navy; color: #fff; padding: .75rem 1rem; border-radius: $z-radius-sm; box-shadow: $z-shadow-lg; display: flex; align-items: center; gap: .6rem; min-width: 260px; font-size: .875rem; animation: z-toast-in .25s ease;
@@ -338,8 +375,9 @@ $z-color-map: (primary: $z-primary, success: $z-success, info: $z-info, warning:
 @keyframes z-toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 // Thin bar along the top while an instant page change is loading (resources/js/navigate.js)
-#z-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 2000; background: var(--bs-primary, $z-primary); opacity: 0; pointer-events: none;
+#z-progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 2000; background: var(--bs-primary, $z-primary); opacity: 0; pointer-events: none;
   &.is-loading { opacity: 1; width: 85%; transition: width 8s cubic-bezier(.1, .7, .2, 1); }
+  &.is-flash { opacity: 1; width: 100%; transition: width .28s ease-out; }
   &.is-done { opacity: 0; width: 100%; transition: width .2s ease, opacity .3s ease .15s; } }
 
 // Placeholder layout shown while a page that wasn't fetched yet loads
@@ -506,19 +544,19 @@ $z-color-map: (primary: $z-primary, success: $z-success, info: $z-info, warning:
 
 // ---- Dashboard ----
 .z-dash-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
-.z-dash-app { display: flex; gap: .9rem; align-items: flex-start; padding: 1.1rem 1.15rem; border: 1px solid $z-border; border-radius: $z-radius; color: $z-text; text-decoration: none; background: $z-surface; transition: border-color .15s, box-shadow .15s;
+.z-dash-app { display: flex; gap: .9rem; align-items: flex-start; padding: 1.15rem 1.25rem; border: 0; border-radius: $z-radius; color: $z-text; text-decoration: none; background: $z-surface; box-shadow: $z-shadow; transition: box-shadow .15s;
   > div { min-width: 0; }
-  .z-dash-app-icon { width: 42px; height: 42px; border-radius: $z-radius; display: grid; place-items: center; background: $z-primary-soft; color: $z-primary-dark; flex-shrink: 0; .zi { width: 1.3rem; height: 1.3rem; } }
-  b { display: block; font-weight: 500; font-size: 1.0625rem; } small { display: block; color: $z-text-muted; font-size: $z-font-size-xs; }
+  .z-dash-app-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: $z-primary-soft; color: $z-primary; flex-shrink: 0; .zi { width: 1.3rem; height: 1.3rem; } }
+  b { display: block; font-weight: 500; font-size: 1rem; color: $z-heading; } small { display: block; color: $z-text-muted; font-size: $z-font-size-xs; }
   p { margin: .35rem 0 0; font-size: $z-font-size-sm; color: $z-text-muted; }
-  &:hover { border-color: $z-border-strong; box-shadow: 0 4px 12px rgba(0, 0, 0, .08); color: $z-text; } }
+  &:hover { box-shadow: 0 4px 14px rgba(0, 0, 0, .12); color: $z-text; } }
 .z-dash-more { display: flex; flex-wrap: wrap; gap: .5rem;
   a, span { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .75rem; border: 1px solid $z-border; border-radius: $z-radius-sm; color: $z-text; text-decoration: none; font-size: $z-font-size-sm; background: $z-surface; .zi { color: $z-text-muted; }
     &:hover { background: $z-body-bg; border-color: $z-border-strong; } }
   span { color: $z-text-muted; } }
 .z-dash-section { margin-bottom: 2.25rem; }
 .z-dash-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .9rem;
-  h2 { font-size: 1.125rem; font-weight: 500; margin: 0; } a { font-size: $z-font-size-sm; } }
+  h2 { font-size: 1.0625rem; font-weight: 500; margin: 0; color: $z-heading; } a { font-size: $z-font-size-sm; } }
 
 // ---- Public-page chat ----
 .z-chat { position: fixed; right: 1rem; bottom: 1rem; z-index: 1040; }

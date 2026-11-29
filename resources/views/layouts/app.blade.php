@@ -12,6 +12,7 @@
     @if($brandCss = app(\App\Support\Branding::class)->css($brand['color']))<style>{!! $brandCss !!}</style>@endif
 </head>
 <body>
+<div class="z-preloader" aria-hidden="true"><span></span></div>
 <div class="z-app">
     @include('partials.sidebar')
 

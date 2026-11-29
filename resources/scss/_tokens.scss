@@ -1,59 +1,62 @@
 // =====================================================================
 //  Zonseob UI — design tokens
-//  Work-management look in the style of monday.com: Figtree text, Poppins
-//  headings, a grey-blue app frame around a white workspace, solid
-//  status colours. Values are our own tokens; no third-party assets.
+//  CRM look in the style of GrowCRM: Montserrat text, a white topbar and
+//  sidebar, a pale blue-grey page with white shadowed cards.
+//  Values are our own tokens; no third-party assets.
 // =====================================================================
 
 // Brand palette
-// Taken from the Zonseob logo: teal (deepened so white text reads), navy and lime.
-$z-primary:        #007C8A;
-$z-primary-dark:   #00636E;
-$z-primary-soft:   #CCEDF1;
-$z-success:        #7AAE1A;
-$z-success-soft:   #E4F0C8;
-$z-info:           #039FB0;
-$z-info-soft:      #D3F0F3;
-$z-warning:        #FDAB3D;
-$z-warning-soft:   #FEEBCE;
-$z-danger:         #DF2F4A;
-$z-danger-soft:    #F9D5DB;
-$z-purple:         #A25DDC;
-$z-purple-soft:    #EDDCF8;
-$z-navy:           #323338;   // primary text / dark surfaces
-$z-navy-2:         #002F59;   // logo navy: deepest surface (auth side, workspace avatar)
+// CRM look in the style of GrowCRM: a light cyan theme colour on a pale blue-grey page, white
+// bars and cards with a soft shadow. The values are our own tokens; no third-party CSS is copied.
+$z-primary:        #20AEE3;
+$z-primary-dark:   #1A93C1;
+$z-primary-soft:   #E3F4FB;
+$z-success:        #24D2B5;
+$z-success-soft:   #DFF8F3;
+$z-info:           #6772E5;
+$z-info-soft:      #E8EAFB;
+$z-warning:        #FF9041;
+$z-warning-soft:   #FFEEE1;
+$z-danger:         #FF5C6C;
+$z-danger-soft:    #FFE5E8;
+$z-purple:         #7460EE;
+$z-purple-soft:    #ECE9FD;
+$z-navy:           #263238;   // darkest text / dark surfaces (toasts, tooltips)
+$z-navy-2:         #242933;   // deepest surface (auth side, workspace avatar)
 
 // Neutrals
-$z-shell-bg:       #ECEFF8;   // app frame behind sidebar, topbar and content panel
-$z-body-bg:        #F6F7FB;   // subtle fills: table heads, inputs on hover
+$z-shell-bg:       #F0F5F7;   // page background behind the cards
+$z-body-bg:        #F6F9FA;   // subtle fills: table heads, inputs on hover
 $z-surface:        #FFFFFF;
-$z-hover:          #DCDFEC;   // row / menu hover
-$z-text:           #323338;
-$z-text-muted:     #676879;
-$z-text-light:     #9699A6;
-$z-border:         #D0D4E4;
-$z-border-strong:  #C3C6D4;
+$z-hover:          #F2F7F8;   // row / menu hover
+$z-text:           #526066;
+$z-heading:        #455A64;
+$z-text-muted:     #868C98;
+$z-text-light:     #A6B0B5;
+$z-nav-text:       #626878;
+$z-border:         #EAE7E7;
+$z-border-strong:  #E0E0E0;
 
-// Typography: 15px body so forms and tables read at arm's length, 13-14px for secondary text
-$z-font-heading:   "Poppins", "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-$z-font-body:      "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-$z-font-size:      .9375rem;  // 15px
-$z-font-size-sm:   .875rem;   // 14px
-$z-font-size-xs:   .8125rem;  // 13px
+// Typography: Montserrat throughout, 14px body like the reference CRM
+$z-font-heading:   "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$z-font-body:      "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$z-font-size:      .875rem;   // 14px
+$z-font-size-sm:   .8125rem;  // 13px
+$z-font-size-xs:   .75rem;    // 12px
 
 // Shape & elevation
-$z-radius:         8px;
+$z-radius:         4px;
 $z-radius-sm:      4px;
-$z-radius-lg:      16px;
-$z-radius-pill:    999px;
-$z-shadow:         0 1px 2px rgba(0, 0, 0, .04);
-$z-shadow-sm:      0 1px 2px rgba(0, 0, 0, .04);
-$z-shadow-lg:      0 6px 20px rgba(0, 0, 0, .2);
+$z-radius-lg:      6px;
+$z-radius-pill:    60px;
+$z-shadow:         0 1px 4px 0 rgba(0, 0, 0, .1);
+$z-shadow-sm:      0 1px 4px 0 rgba(0, 0, 0, .1);
+$z-shadow-lg:      0 3px 12px rgba(0, 0, 0, .08);
 
 // Layout
-$z-sidebar-width:          256px;
-$z-sidebar-width-collapsed: 64px;
-$z-topbar-height:          56px;
+$z-sidebar-width:          240px;
+$z-sidebar-width-collapsed: 72px;
+$z-topbar-height:          70px;
 $z-content-max:            1600px;
 
 // ---------------------------------------------------------------------
@@ -73,16 +76,16 @@ $card-bg:          $z-surface;
 $body-color:       $z-text;
 $font-family-base: $z-font-body;
 $headings-font-family: $z-font-heading;
-$headings-font-weight: 500;
-$headings-color:   $z-text;
+$headings-font-weight: 400;
+$headings-color:   $z-heading;
 $font-size-base:   $z-font-size;
 $line-height-base: 1.5;
-$h1-font-size: 2rem;      // 32px
+$h1-font-size: 2.25rem;   // 36px
 $h2-font-size: 1.5rem;    // 24px
-$h3-font-size: 1.25rem;   // 20px
-$h4-font-size: 1.0625rem; // 17px
+$h3-font-size: 1.3125rem; // 21px
+$h4-font-size: 1.125rem;  // 18px
 $h5-font-size: 1rem;      // 16px
-$h6-font-size: .9375rem;  // 15px
+$h6-font-size: .875rem;   // 14px
 $border-color:     $z-border;
 $border-radius:    $z-radius-sm;
 $border-radius-sm: $z-radius-sm;
@@ -94,12 +97,12 @@ $link-color:       $z-primary;
 $link-decoration:  none;
 $link-hover-decoration: underline;
 
-$card-border-width: 1px;
+$card-border-width: 0;
 $card-border-color: $z-border;
 $card-border-radius: $z-radius;
-$card-box-shadow:   none;
+$card-box-shadow:   $z-shadow;
 $card-spacer-y:     1.25rem;
-$card-spacer-x:     1.5rem;
+$card-spacer-x:     1.5625rem;
 $card-cap-bg:       transparent;
 
 $input-border-color: $z-border-strong;
@@ -109,16 +112,16 @@ $input-padding-y: .5rem;
 $input-padding-x: .75rem;
 $input-font-size: $z-font-size;
 $input-border-radius: $z-radius-sm;
-$input-color: $z-text;
-$form-label-font-weight: 400;
-$form-label-color: $z-text;
+$input-color: #67757C;
+$form-label-font-weight: 500;
+$form-label-color: $z-heading;
 $form-label-margin-bottom: .3rem;
 $form-check-input-checked-bg-color: $z-primary;
 
-$btn-padding-y: .5rem;
-$btn-padding-x: 1rem;
+$btn-padding-y: .4375rem;
+$btn-padding-x: .875rem;
 $btn-font-weight: 400;
-$btn-font-size: $z-font-size;
+$btn-font-size: .875rem;
 $btn-font-size-sm: $z-font-size-sm;
 $btn-border-radius: $z-radius-sm;
 $btn-border-radius-sm: $z-radius-sm;
@@ -128,10 +131,10 @@ $table-color: $z-text;
 $table-border-color: $z-border;
 $table-hover-bg: $z-body-bg;
 $table-striped-bg: $z-body-bg;
-$table-cell-padding-y: .65rem;
-$table-cell-padding-x: .9rem;
+$table-cell-padding-y: .75rem;
+$table-cell-padding-x: 1rem;
 
-$dropdown-border-color: transparent;
+$dropdown-border-color: $z-border;
 $dropdown-box-shadow: $z-shadow-lg;
 $dropdown-border-radius: $z-radius;
 $dropdown-item-padding-y: .45rem;
@@ -144,12 +147,12 @@ $modal-content-box-shadow-sm-up: $z-shadow-lg;
 $modal-header-border-color: transparent;
 $modal-footer-border-color: transparent;
 $modal-backdrop-bg: #000;
-$modal-backdrop-opacity: .7;
+$modal-backdrop-opacity: .5;
 
 $nav-tabs-border-color: $z-border;
-$nav-tabs-link-active-color: $z-text;
+$nav-tabs-link-active-color: $z-primary;
 $nav-tabs-link-active-border-color: transparent transparent $z-primary;
-$nav-link-color: $z-text-muted;
+$nav-link-color: $z-nav-text;
 $badge-font-weight: 500;
 $badge-padding-y: .35em;
 $badge-padding-x: .65em;
