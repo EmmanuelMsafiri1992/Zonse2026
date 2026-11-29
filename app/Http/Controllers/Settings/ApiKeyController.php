@@ -24,7 +24,7 @@ class ApiKeyController extends Controller
     public function index(): View
     {
         return view('settings.api', [
-            'tokens' => ApiToken::where('workspace_id', $this->context->id())->with('tokenable')->latest('id')->get(),
+            'tokens' => ApiToken::keys()->where('workspace_id', $this->context->id())->with('tokenable')->latest('id')->get(),
             'endpoints' => WebhookEndpoint::query()->withCount(['deliveries as failed_count' => fn ($query) => $query->where('status', 'failed')->where('created_at', '>=', now()->subDay())])->latest('id')->get(),
             'events' => Webhooks::EVENTS,
         ]);
@@ -39,7 +39,7 @@ class ApiKeyController extends Controller
         ]);
 
         $workspaceId = $this->context->id();
-        if (ApiToken::where('workspace_id', $workspaceId)->count() >= self::MAX_KEYS) {
+        if (ApiToken::keys()->where('workspace_id', $workspaceId)->count() >= self::MAX_KEYS) {
             return back()->withErrors(['name' => 'This workspace already has '.self::MAX_KEYS.' keys. Revoke one you no longer use first.']);
         }
 
@@ -58,7 +58,7 @@ class ApiKeyController extends Controller
 
     public function destroy(int $token): RedirectResponse
     {
-        $apiToken = ApiToken::where('workspace_id', $this->context->id())->findOrFail($token);
+        $apiToken = ApiToken::keys()->where('workspace_id', $this->context->id())->findOrFail($token);
         $apiToken->delete();
 
         Audit::log('settings', 'api-key-revoked', 'Revoked the API key "'.$apiToken->name.'"');

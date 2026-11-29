@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Laravel\Sanctum\PersonalAccessToken;
 
@@ -20,6 +21,18 @@ class ApiToken extends PersonalAccessToken
     ];
 
     public const EXPIRY_DAYS = ['30' => '30 days', '90' => '90 days', '365' => '1 year', '' => 'Never'];
+
+    /** @return array<string, string> */
+    protected function casts(): array
+    {
+        return ['is_mobile' => 'boolean'];
+    }
+
+    /** Keys made on the API keys page, not the sign-ins of the phone apps. */
+    public function scopeKeys(Builder $query): Builder
+    {
+        return $query->where('is_mobile', false);
+    }
 
     public function workspace(): BelongsTo
     {

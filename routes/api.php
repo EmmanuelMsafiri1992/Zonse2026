@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\AppointmentController;
 use App\Http\Controllers\Api\V1\ContactController;
 use App\Http\Controllers\Api\V1\InvoiceController;
 use App\Http\Controllers\Api\V1\MeController;
+use App\Http\Controllers\Api\V1\MobileController;
 use App\Http\Controllers\Api\V1\RecordController;
 use App\Http\Controllers\Api\V1\TaskController;
 use App\Http\Controllers\Api\V1\TicketController;
@@ -15,6 +16,17 @@ Route::prefix('mobile')->name('api.mobile.')->middleware('throttle:api')->group(
     Route::post('workspaces', [MobileAuthController::class, 'workspaces'])->name('workspaces');
     Route::post('token', [MobileAuthController::class, 'token'])->name('token');
     Route::delete('token', [MobileAuthController::class, 'logout'])->middleware('auth:sanctum')->name('logout');
+});
+
+// The Android and iOS apps sign in with an email and password and get a token for one workspace.
+// Their bootstrap stays open on a lapsed plan so the app can say so; everything else goes through the routes below.
+Route::prefix('v1/mobile')->name('api.v1.mobile.')->group(function () {
+    Route::post('login', [MobileController::class, 'login'])->middleware('throttle:login')->name('login');
+    Route::middleware(['auth:sanctum', 'api.workspace', 'throttle:api'])->group(function () {
+        Route::get('bootstrap', [MobileController::class, 'bootstrap'])->name('bootstrap');
+        Route::post('workspace', [MobileController::class, 'switchWorkspace'])->name('workspace');
+        Route::post('logout', [MobileController::class, 'logout'])->name('logout');
+    });
 });
 
 // Version 1. Keys are made under Settings > API & webhooks; "read" keys may only use GET.
