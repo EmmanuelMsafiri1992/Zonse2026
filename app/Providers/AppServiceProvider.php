@@ -17,6 +17,7 @@ use App\Social\SocialPoster;
 use App\Support\Branding;
 use App\Support\Health;
 use App\Support\Help\HelpCentre;
+use App\Support\PlatformMail;
 use App\Tenancy\WorkspaceContext;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -51,6 +52,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureProduction();
+
+        // Mail server, sender and alert address set by a super admin under Admin › Email settings.
+        $this->app->make(PlatformMail::class)->apply();
 
         // The Facebook series must keep going even when cron is down: after each web response,
         // SocialPoster::tick() checks (at most every five minutes) whether a post is due.
@@ -198,6 +202,7 @@ class AppServiceProvider extends ServiceProvider
             ->add(MenuItem::make('Clients', 'admin.clients.index', 'users')->can('administer-platform')->order(34)->active('admin.clients.*'))
             ->add(MenuItem::make('Platform payments', 'admin.payments.index', 'banknote')->can('administer-platform')->order(35)->active('admin.payments.*'))
             ->add(MenuItem::make('Facebook posts', 'admin.facebook.index', 'megaphone')->can('administer-platform')->order(36)->active('admin.facebook.*'))
+            ->add(MenuItem::make('Email settings', 'admin.mail.index', 'mail')->can('administer-platform')->order(38)->active('admin.mail.*'))
             ->add(MenuItem::make('LinkedIn posts', 'admin.linkedin.index', 'megaphone')->can('administer-platform')->order(37)->active('admin.linkedin.*'))
             ->add(MenuItem::make('Text messages', 'sms.index', 'message-square')->can('manage-workspace')->order(40)->active(['sms.*', 'settings.sms.*']));
     }

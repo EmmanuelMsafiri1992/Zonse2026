@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\ClientsController;
 use App\Http\Controllers\Admin\FacebookController;
 use App\Http\Controllers\Admin\LinkedInController;
+use App\Http\Controllers\Admin\MailController;
 use App\Http\Controllers\Admin\PaymentsController;
 use App\Http\Controllers\AiController;
 use App\Http\Controllers\ApprovalController;
@@ -173,6 +174,11 @@ Route::middleware(['auth', 'workspace'])->group(function () {
         Route::post('/facebook/check', [FacebookController::class, 'check'])->name('facebook.check');
         Route::post('/facebook/post-now', [FacebookController::class, 'postNow'])->name('facebook.post-now');
         Route::get('/facebook/card/{kind}/{key}.png', [FacebookController::class, 'card'])->whereIn('kind', ['intro', 'suite', 'app'])->name('facebook.card');
+
+        Route::get('/mail', [MailController::class, 'index'])->name('mail.index');
+        Route::put('/mail', [MailController::class, 'update'])->name('mail.update');
+        Route::post('/mail/test', [MailController::class, 'test'])->middleware('throttle:10,1')->name('mail.test');
+        Route::delete('/mail', [MailController::class, 'destroy'])->name('mail.destroy');
 
         Route::get('/linkedin', [LinkedInController::class, 'index'])->name('linkedin.index');
         Route::put('/linkedin/settings', [LinkedInController::class, 'update'])->name('linkedin.settings');
