@@ -55,6 +55,7 @@ export function startInstantNavigation(onPageReady) {
     history.replaceState({ zonseo: true, page: restore?.page || location.href, scroll: restore?.scroll || 0 }, '');
     setBase(current);
     window.zonseo.reload = reload;
+    window.zonseo.currentPage = () => current;
 
     document.addEventListener('click', onClick);
     document.addEventListener('submit', onSubmit);

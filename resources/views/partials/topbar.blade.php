@@ -42,6 +42,9 @@
             $pageTour = \App\Support\Help\Tours::forRoute(request()->route()?->getName(), $user, $workspace);
             $newReleases = $helpCentre->unreadReleases($user);
         @endphp
+        <button type="button" class="z-icon-btn" onclick="zonseo.copyLink()" aria-label="Copy link to this page" title="Copy link to this page">
+            <x-icon name="link" class="zi zi-lg" />
+        </button>
         <div class="dropdown" data-tour="help">
             <button type="button" class="z-icon-btn position-relative" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Help{{ $newReleases ? ' ('.$newReleases.' new updates)' : '' }}">
                 <x-icon name="life-buoy" class="zi zi-lg" />

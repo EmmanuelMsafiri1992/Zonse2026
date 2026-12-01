@@ -24,6 +24,18 @@ window.zonseo = {
     closeSidebar() { body.classList.remove('z-sidebar-open'); },
     /** Show the current page again with fresh data; instant navigation does this without a full reload. */
     reload() { window.location.reload(); },
+    /** The address of the page on screen; instant navigation replaces this, as the address bar stays put. */
+    currentPage() { return window.location.href; },
+    /** Copy the address of the page on screen, so it can be shared even though the address bar doesn't show it. */
+    copyLink() {
+        const url = window.zonseo.currentPage();
+        const done = () => window.zonseo.toast('Link to this page copied.');
+        if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(url).then(done, () => window.prompt('Copy this link:', url));
+        } else {
+            window.prompt('Copy this link:', url);
+        }
+    },
     toast(message, type = 'success', timeout = 3500) {
         let wrap = document.querySelector('.z-toasts');
         if (!wrap) { wrap = document.createElement('div'); wrap.className = 'z-toasts'; document.body.appendChild(wrap); }
