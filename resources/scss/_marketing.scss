@@ -104,9 +104,9 @@ $mk-radius:     8px;
     &::before { content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: $z-primary; color: #fff; font-weight: 600; font-size: $z-font-size-sm; } }
   b { display: block; color: $mk-ink; font-weight: 600; margin-bottom: .15rem; }
   span { display: block; font-size: $z-font-size; color: $z-text-muted; line-height: 1.55; } }
-.z-prof-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem;
-  @include media-breakpoint-up(md) { grid-template-columns: repeat(3, 1fr); }
-  a { display: flex; align-items: center; gap: .85rem; padding: 1rem; background: $z-surface; border: 1px solid $z-border; border-radius: $mk-radius; color: $mk-ink; font-weight: 500; font-size: $z-font-size; text-decoration: none; transition: border-color .15s, box-shadow .15s;
+.z-prof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem;
+  @include media-breakpoint-up(md) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  a { display: flex; align-items: center; gap: .85rem; padding: 1rem; background: $z-surface; border: 1px solid $z-border; border-radius: $mk-radius; color: $mk-ink; font-weight: 500; font-size: $z-font-size; text-decoration: none; min-width: 0; overflow-wrap: anywhere; transition: border-color .15s, box-shadow .15s;
     &:hover { border-color: $z-primary; box-shadow: $z-shadow-lg; } }
   .z-prof-icon { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: $mk-radius; background: $z-primary-soft; color: $z-primary-dark; .zi { width: 1.2rem; height: 1.2rem; } } }
 .z-prof-more { margin: 1.25rem 0 0; font-size: $z-font-size; color: $z-text-muted; }
@@ -221,3 +221,34 @@ $mk-radius:     8px;
     b { font-family: $z-font-heading; font-weight: 700; font-size: 1.125rem; min-width: 3.5rem; color: $mk-ink; }
     small { color: $z-text-muted; font-size: $z-font-size-xs; display: block; }
     .z-price-local { margin-left: auto; text-align: right; font-size: $z-font-size-sm; color: $z-text; white-space: nowrap; } } }
+
+// ---------- Pricing page ----------
+.z-price-hero { padding: 4.5rem 0 4rem; background: $mk-tint; border-bottom: 1px solid $z-border;
+  @include media-breakpoint-up(lg) { padding: 5.5rem 0 5rem; }
+  .z-plan-card { padding: 2rem 1.6rem; }
+  .z-plan-card.featured { box-shadow: inset 0 3px 0 $z-primary, $mk-shadow; }
+  // The label sits in the corner so every card's name and price line up
+  .z-plan-tag { position: absolute; top: 2.1rem; right: 1.6rem; margin: 0; } }
+.z-price-hero-head { text-align: center; max-width: 46rem; margin: 0 auto 3rem;
+  .z-hero-lead { max-width: 36rem; } }
+.z-price-hero-note { text-align: center; margin: 2rem 0 0; font-size: $z-font-size; color: $z-text-muted; }
+// Monthly / yearly switch: two plain segments in one bordered box
+.z-cycle { display: inline-flex; padding: 4px; background: $z-surface; border: 1px solid $z-border-strong; border-radius: $mk-radius;
+  button { border: 0; background: transparent; color: $z-text; font-weight: 600; font-size: $z-font-size; padding: .55rem 1.25rem; border-radius: 5px; display: inline-flex; align-items: center; gap: .5rem;
+    small { font-weight: 500; font-size: $z-font-size-xs; color: color.adjust($z-success, $lightness: -16%); }
+    &.is-active { background: $mk-ink; color: #fff; small { color: #7BE5D2; } }
+    &:not(.is-active):hover { background: $z-hover; } } }
+.z-plan-local { font-size: $z-font-size-xs; color: $z-text-muted; margin: -.5rem 0 .75rem; line-height: 1.5; }
+
+// Plan comparison table
+.z-compare-wrap { overflow-x: auto; border: 1px solid $z-border; border-radius: $mk-radius; }
+.z-compare { width: 100%; min-width: 760px; border-collapse: collapse; font-size: $z-font-size;
+  th, td { padding: 1rem 1.25rem; border-bottom: 1px solid $z-border; vertical-align: top; text-align: left; }
+  tbody th { font-weight: 500; color: $mk-ink; width: 22%; }
+  td { color: $z-text; }
+  thead th { font-family: $z-font-heading; font-size: 1.0625rem; font-weight: 700; color: $mk-ink; background: $z-body-bg; vertical-align: bottom;
+    small { display: block; font-family: $z-font-body; font-size: $z-font-size-sm; font-weight: 500; color: $z-text-muted; margin-top: .2rem; } }
+  .is-featured { background: rgba($z-primary, .05); }
+  thead th.is-featured { background: $z-primary-soft; box-shadow: inset 0 3px 0 $z-primary; }
+  tbody tr:hover th, tbody tr:hover td { background: $z-hover; }
+  tfoot th, tfoot td { border-bottom: 0; padding-top: 1.25rem; padding-bottom: 1.25rem; } }

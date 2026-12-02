@@ -5,7 +5,7 @@
     @if($professions->isNotEmpty())
         <section class="z-mk-section" id="professions">
             <div class="container">
-                <div class="row g-5">
+                <div class="row g-4 g-lg-5">
                     <div class="col-lg-4">
                         <div class="z-mk-kicker">Who it is for</div>
                         <h2 class="z-mk-title">Set up for your kind of work</h2>

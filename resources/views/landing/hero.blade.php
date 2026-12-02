@@ -1,6 +1,6 @@
 <section class="z-hero">
     <div class="container">
-        <div class="row align-items-center g-5">
+        <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-5">
                 <h1 class="z-hero-title">Run your whole business from one place.</h1>
                 <p class="z-hero-lead">Invoices, bookings, patients, students, stock, staff, projects and more. {{ config('app.name') }} has an app for every part of your work, and you switch on only the ones you need.</p>

@@ -33,7 +33,27 @@ class HomeController extends Controller
 
     public function pricing()
     {
-        return view('landing.pricing', ['plans' => Plan::active()->with('modules')->get()] + $this->aiOffer());
+        $plans = Plan::active()->with('modules')->get();
+
+        return view('landing.pricing', [
+            'plans' => $plans,
+            'moduleCount' => Module::count(),
+            'localPrices' => $plans->mapWithKeys(fn (Plan $plan) => [$plan->id => $this->localPrices((float) $plan->price_monthly)])->all(),
+        ] + $this->aiOffer());
+    }
+
+    /**
+     * A monthly USD price in each local currency the platform has a rate for, ready to show.
+     *
+     * @return list<string>
+     */
+    protected function localPrices(float $usd): array
+    {
+        if ($usd <= 0) {
+            return [];
+        }
+
+        return collect($this->checkout->localAmounts($usd))->map(fn (float $amount, string $currency) => Money::format($amount, $currency, 0))->values()->all();
     }
 
     /**

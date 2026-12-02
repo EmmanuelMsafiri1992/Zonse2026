@@ -6,7 +6,7 @@
         </div>
         <div class="z-mk-cta-actions">
             <a href="{{ route('register') }}" class="btn btn-primary btn-lg">Start free</a>
-            <a href="{{ route('pricing') }}" class="btn btn-outline-light btn-lg">See pricing</a>
+            @unless(request()->routeIs('pricing'))<a href="{{ route('pricing') }}" class="btn btn-outline-light btn-lg">See pricing</a>@endunless
         </div>
     </div>
 </section>

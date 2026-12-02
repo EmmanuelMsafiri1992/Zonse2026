@@ -1,4 +1,5 @@
-{{-- Expects $p (Plan). Set $selectable=true inside an Alpine scope with `plan` and `cycle`; otherwise pass $cycleStatic. --}}
+{{-- Expects $p (Plan). Set $selectable=true inside an Alpine scope with `plan` and `cycle`; otherwise pass $cycleStatic.
+     $cycleSwitch=true shows the price for an Alpine `cycle` without making the card selectable; $localPrices lists the monthly price in local currencies. --}}
 @php
     $selectable = $selectable ?? false;
     $limits = $p->limits ?? [];
@@ -20,7 +21,7 @@
         <div class="z-plan-price mb-3">
             @if($p->isFree())
                 Free
-            @elseif($selectable)
+            @elseif($selectable || ! empty($cycleSwitch))
                 <span x-show="cycle === 'monthly'">${{ number_format($p->price_monthly, 0) }}<small>/month</small></span>
                 <span x-show="cycle === 'yearly'" x-cloak>${{ number_format($p->price_yearly / 12, 0) }}<small>/month, billed ${{ number_format($p->price_yearly, 0) }}/yr</small></span>
             @else
@@ -28,6 +29,7 @@
                 <div class="fs-8 text-muted fw-normal">or ${{ number_format($p->price_yearly, 0) }}/year</div>
             @endif
         </div>
+        @if(! empty($localPrices))<div class="z-plan-local" @if(! empty($cycleSwitch)) x-show="cycle === 'monthly'" @endif>About {{ implode(' · ', $localPrices) }} a month</div>@endif
         @if(! $p->isFree() && $p->trial_days)<div class="z-plan-trial">{{ $p->trial_days }}-day free trial, no card needed</div>@endif
         <ul>
             @foreach($features as $f)<li><x-icon name="check" class="zi zi-sm" /> <span>{{ $f }}</span></li>@endforeach

@@ -66,6 +66,17 @@ class PlatformPagesTest extends TestCase
             ->assertSee('Can I try it before I pay?');
     }
 
+    public function test_pricing_page_compares_the_plans_and_answers_pricing_questions(): void
+    {
+        $this->get('/pricing')->assertOk()
+            ->assertSee('id="compare"', false)
+            ->assertSee('All '.Module::count())
+            ->assertSee('2 months free')
+            ->assertSee('Questions about pricing')
+            ->assertSee('What happens when my trial ends?')
+            ->assertDontSee('Can I try it before I pay?');
+    }
+
     public function test_guests_are_sent_to_login(): void
     {
         $this->get('/dashboard')->assertRedirect('/login');

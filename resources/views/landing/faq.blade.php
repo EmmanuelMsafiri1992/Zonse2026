@@ -1,15 +1,15 @@
-{{-- Common questions from people deciding whether to sign up. --}}
+{{-- Common questions from people deciding whether to sign up. Pass $faqs (question => answer) and $faqTitle to show a different set. --}}
 <section class="z-mk-section" id="faq">
     <div class="container">
-        <div class="row g-5">
+        <div class="row g-4 g-lg-5">
             <div class="col-lg-4">
                 <div class="z-mk-kicker">Questions</div>
-                <h2 class="z-mk-title">Before you sign up</h2>
+                <h2 class="z-mk-title">{{ $faqTitle ?? 'Before you sign up' }}</h2>
                 <p class="z-mk-lead mb-0">Something else on your mind? Ask in the chat at the bottom of the page and we will answer straight away.</p>
             </div>
             <div class="col-lg-8">
                 <div class="z-faq">
-                    @foreach([
+                    @foreach($faqs ?? [
                         'Can I try it before I pay?' => 'Yes. The Free plan costs nothing and needs no card. Paid plans start with a free trial, so you can try every app on them before you decide.',
                         'Do I have to use all the apps?' => 'No. You switch on only the apps you need and can add or remove them at any time. The menu shows just the ones you use.',
                         'How do I pay?' => 'By card, Paynow or bank transfer, and you see the price in your own currency. You can pay monthly or yearly.',

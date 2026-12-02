@@ -2,7 +2,7 @@
 @if($aiPacks)
     <section class="z-mk-section is-tinted" id="zonseob-ai">
         <div class="container">
-            <div class="row g-5 align-items-center">
+            <div class="row g-4 g-lg-5 align-items-center">
                 <div class="col-lg-6">
                     <div class="z-mk-kicker">Included with every account</div>
                     <h2 class="z-mk-title">Zonseob AI, powered by Claude</h2>
