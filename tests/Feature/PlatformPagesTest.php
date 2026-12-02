@@ -52,6 +52,20 @@ class PlatformPagesTest extends TestCase
         ];
     }
 
+    public function test_landing_page_shows_the_catalogue_counts_and_every_section(): void
+    {
+        $featured = Profession::where('is_featured', true)->orderBy('sort_order')->first();
+
+        $this->get('/')->assertOk()
+            ->assertSee(Module::count().'</b><span>apps you can switch on', false)
+            ->assertSee(Profession::count().'</b><span>professions set up for you', false)
+            ->assertSee($featured->name)
+            ->assertSee('id="features"', false)
+            ->assertSee('id="apps"', false)
+            ->assertSee('id="faq"', false)
+            ->assertSee('Can I try it before I pay?');
+    }
+
     public function test_guests_are_sent_to_login(): void
     {
         $this->get('/dashboard')->assertRedirect('/login');

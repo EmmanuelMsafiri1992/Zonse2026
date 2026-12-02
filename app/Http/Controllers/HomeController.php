@@ -26,6 +26,7 @@ class HomeController extends Controller
             'suites' => Suite::withCount('modules')->orderBy('sort_order')->get(),
             'moduleCount' => Module::count(),
             'professions' => Profession::where('is_featured', true)->orderBy('sort_order')->limit(12)->get(),
+            'professionCount' => Profession::count(),
             'plans' => Plan::active()->get(),
         ] + $this->aiOffer());
     }

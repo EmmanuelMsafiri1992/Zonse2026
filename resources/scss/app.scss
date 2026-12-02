@@ -423,87 +423,8 @@ $z-color-map: (primary: $z-primary, success: $z-success, info: $z-info, warning:
   table { width: 100%; margin: 1rem 0; th, td { border-bottom: 1px solid $z-border; padding: .4rem .5rem; } }
 }
 
-// ---- Marketing pages ----
-.z-mk-nav { height: 64px; background: $z-surface; border-bottom: 1px solid $z-border;
-  .container { display: flex; align-items: center; gap: 1rem; height: 100%; }
-  .z-mk-brand { display: inline-flex; align-items: center; gap: .6rem; color: $z-text; font-family: $z-font-heading; font-weight: 600; font-size: 1.125rem; text-decoration: none; letter-spacing: -.01em;
-    img { width: 32px; height: 32px; border-radius: 8px; } }
-  .z-mk-links { display: flex; gap: .25rem; margin-left: 1rem; a { color: $z-text; text-decoration: none; padding: .45rem .75rem; border-radius: $z-radius-sm; font-size: $z-font-size; &:hover { background: $z-hover; } } }
-  .z-mk-actions { margin-left: auto; display: flex; gap: .5rem; align-items: center; }
-  @include media-breakpoint-down(md) { .z-mk-links { display: none; } }
-}
-.z-mk-section { padding: 4.5rem 0; @include media-breakpoint-down(lg) { padding: 3rem 0; } }
-.z-mk-section + .z-mk-section { border-top: 1px solid $z-border; }
-.z-mk-section.is-tinted { background: $z-body-bg; }
-.z-mk-kicker { font-size: $z-font-size-sm; font-weight: 500; color: $z-primary-dark; margin-bottom: .75rem; }
-.z-mk-title { font-family: $z-font-heading; font-weight: 600; font-size: clamp(1.625rem, 2.6vw, 2.125rem); line-height: 1.2; letter-spacing: -.01em; margin-bottom: 1rem; color: $z-text; }
-.z-mk-lead { font-size: 1.0625rem; color: $z-text-muted; line-height: 1.6; max-width: 36rem; }
-.z-mk-foot { padding: 2.5rem 0; border-top: 1px solid $z-border; background: $z-surface; font-size: $z-font-size-sm; color: $z-text-muted;
-  .container { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
-  a { color: $z-text-muted; text-decoration: none; &:hover { color: $z-text; } }
-  .z-mk-brand { display: inline-flex; align-items: center; gap: .5rem; color: $z-text; font-family: $z-font-heading; font-weight: 600; img { width: 24px; height: 24px; border-radius: 6px; } }
-}
-
-// Hero: plain white, copy on the left, the real product on the right
-.z-hero { padding: 4rem 0 3.5rem; background: $z-surface; border-bottom: 1px solid $z-border;
-  @media (min-width: 992px) { padding: 5rem 0 4.5rem; } }
-.z-hero-title { font-family: $z-font-heading; font-weight: 600; color: $z-text; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.02em; }
-.z-hero-lead { font-size: 1.125rem; line-height: 1.6; color: $z-text-muted; max-width: 32rem; }
-.z-hero-note { font-size: $z-font-size-sm; color: $z-text-muted; margin-top: 1rem; }
-.z-hero-trust { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 2rem; font-size: $z-font-size-sm; color: $z-text-muted;
-  span { display: inline-flex; align-items: center; gap: .4rem; .zi { color: $z-primary; } } }
-
-// A faithful, light miniature of the app window
-.z-shot { border: 1px solid $z-border; border-radius: 10px; overflow: hidden; background: $z-shell-bg; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); font-size: 11px; color: $z-text; }
-.z-shot-bar { display: flex; align-items: center; gap: 5px; padding: .5rem .75rem; background: $z-surface; border-bottom: 1px solid $z-border;
-  i { width: 9px; height: 9px; border-radius: 50%; background: $z-border; }
-  span { margin-left: .5rem; flex: 1; color: $z-text-muted; background: $z-body-bg; border: 1px solid $z-border; border-radius: 5px; padding: .1rem .5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
-.z-shot-body { display: flex; min-height: 300px; }
-.z-shot-side { width: 112px; flex-shrink: 0; padding: .6rem .5rem; display: flex; flex-direction: column; gap: 2px;
-  .z-shot-brand { display: flex; align-items: center; gap: .35rem; font-family: $z-font-heading; font-weight: 600; font-size: 11px; padding: .2rem .35rem .6rem; img { width: 18px; height: 18px; border-radius: 5px; } }
-  .z-shot-group { font-size: 9px; color: $z-text-muted; padding: .5rem .35rem .2rem; }
-  span { display: flex; align-items: center; gap: .35rem; padding: .3rem .4rem; border-radius: 4px; color: $z-text; .zi { width: 11px; height: 11px; color: $z-text-muted; }
-    &.is-active { background: $z-primary-soft; } } }
-.z-shot-main { flex: 1; min-width: 0; margin: 0 0 0 0; background: $z-surface; border-top-left-radius: 10px; padding: .8rem .9rem; }
-.z-shot-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: .7rem;
-  b { display: block; font-family: $z-font-heading; font-weight: 500; font-size: 13px; } small { color: $z-text-muted; font-size: 9.5px; }
-  em { font-style: normal; background: $z-primary; color: #fff; font-size: 9px; padding: .25rem .5rem; border-radius: 4px; } }
-.z-shot-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-bottom: .7rem;
-  div { border: 1px solid $z-border; border-radius: 6px; padding: .4rem .5rem; min-width: 0; }
-  small { display: block; font-size: 9px; color: $z-text-muted; }
-  b { font-family: $z-font-heading; font-size: 13px; font-weight: 500; }
-  em { font-style: normal; font-size: 9px; color: $z-text-muted; margin-left: .25rem; &.up { color: color.adjust($z-success, $lightness: -10%); } } }
-.z-shot-table { border: 1px solid $z-border; border-radius: 6px; overflow: hidden;
-  div { display: grid; grid-template-columns: 1.6fr 1fr .8fr; gap: .5rem; padding: .35rem .55rem; border-top: 1px solid $z-border; align-items: center; &:first-child { border-top: 0; background: $z-body-bg; color: $z-text-muted; font-size: 9px; } }
-  i { font-style: normal; justify-self: start; font-size: 9px; padding: .1rem .4rem; border-radius: 3px; border: 1px solid transparent;
-    &.ok { background: rgba($z-success, .12); color: color.adjust($z-success, $lightness: -22%); } &.info { background: rgba($z-info, .12); color: color.adjust($z-info, $lightness: -22%); } &.warn { background: rgba($z-warning, .14); color: #8A5A0B; } } }
-@media (max-width: 575.98px) { .z-shot-side { display: none; } .z-shot-main { border-radius: 0; } }
-
-// Mock conversation on the landing page
-.z-convo { border: 1px solid $z-border; border-radius: 10px; background: $z-surface; overflow: hidden;
-  .z-convo-head { display: flex; justify-content: space-between; align-items: center; padding: .65rem 1rem; border-bottom: 1px solid $z-border; font-size: $z-font-size-xs; color: $z-text-muted; b { color: $z-text; font-weight: 500; } }
-  .z-convo-body { padding: 1rem; display: flex; flex-direction: column; gap: .75rem; }
-  .z-convo-msg { max-width: 85%; font-size: $z-font-size-sm; line-height: 1.5; padding: .55rem .85rem; border-radius: 8px;
-    &.from-me { align-self: flex-end; background: $z-navy-2; color: #fff; }
-    &.from-ai { align-self: flex-start; background: $z-body-bg; border: 1px solid $z-border; p { margin: 0 0 .4rem; &:last-child { margin: 0; } } }
-    .z-convo-cost { display: block; font-size: 11px; color: $z-text-muted; margin-top: .35rem; } }
-  .z-convo-input { display: flex; gap: .5rem; padding: .75rem 1rem; border-top: 1px solid $z-border; span { flex: 1; border: 1px solid $z-border-strong; border-radius: $z-radius-sm; padding: .45rem .75rem; color: $z-text-light; font-size: $z-font-size-sm; } }
-}
-.z-price-list { display: grid; gap: .75rem;
-  .z-price { display: flex; align-items: center; gap: 1rem; border: 1px solid $z-border; border-radius: $z-radius; padding: .85rem 1rem; background: $z-surface;
-    b { font-family: $z-font-heading; font-weight: 500; font-size: 1.125rem; min-width: 3.5rem; }
-    small { color: $z-text-muted; font-size: $z-font-size-xs; display: block; }
-    .z-price-local { margin-left: auto; text-align: right; font-size: $z-font-size-sm; color: $z-text; white-space: nowrap; } } }
-
-.z-profession-list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 2rem; font-size: $z-font-size;
-  li { padding: .55rem 0; border-bottom: 1px solid $z-border; break-inside: avoid; }
-  @media (min-width: 768px) { columns: 3; }
-}
-.z-suite-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .25rem 2rem;
-  a { display: flex; align-items: center; gap: .65rem; padding: .55rem 0; border-bottom: 1px solid $z-border; color: $z-text; text-decoration: none;
-    .zi { color: $z-primary; width: 1.1rem; height: 1.1rem; }
-    small { margin-left: auto; color: $z-text-muted; white-space: nowrap; }
-    &:hover { color: $z-primary; } } }
+// ---- Marketing pages (resources/scss/_marketing.scss) ----
+@import "marketing";
 
 // ---- Zonseob AI: a full-height chat ----
 .z-ai { display: flex; gap: 0; border: 1px solid $z-border; border-radius: $z-radius; background: $z-surface; overflow: hidden;
